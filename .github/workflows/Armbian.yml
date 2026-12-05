@@ -29,7 +29,7 @@ jobs:
         id: get
         run: |
            TIME=${{ steps.time.outputs.time }}
-           TAG="Armbian_玩客云三代(WS1608)官方镜像[6.12]_${TIME}"
+           TAG="Armbian_玩客云三代(WS1608)官方镜像_6.12_${TIME}"
            export CORE_TAG=${TAG}
            echo $CORE_TAG
            
