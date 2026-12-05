@@ -10,7 +10,9 @@ on:
         options:
         - main
         - 6.12
-
+  push:
+    paths:
+      - ".github/workflows/Armbian.yml"
 jobs:
   prepare:
     name: Prepare
