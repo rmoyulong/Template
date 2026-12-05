@@ -52,7 +52,8 @@ jobs:
           # - jammy # Ubuntu 22.04 LTS
           - noble # Ubuntu 24.04 LTS
           #- oracular # Ubuntu 24.10
-          - plucky # Ubuntu 25.04
+          #- plucky # Ubuntu 25.04
+          - resolute #Ubuntu 26.04 LTS
           # - buster # Debian 10
           # - bullseye # Debian 11
           - bookworm # Debian 12
@@ -63,7 +64,7 @@ jobs:
           - server
           #- xfce
           
-    steps:
+    s teps:
       - uses: rmoyulong/armbian_build@6.18
         with:
           armbian_token:    "${{ secrets.GITHUB_TOKEN }}"  # GitHub token
