@@ -6,10 +6,10 @@ on:
         type: choice
         description: 选择源码分支
         required: true
-        default: "main"
+        default: "6.12"
         options:
         - main
-        - 6.18
+        - 6.12
   push:
     paths:
       - ".github/workflows/Armbian.yml"
@@ -64,7 +64,7 @@ jobs:
           #- xfce
           
     steps:
-      - uses: rmoyulong/armbian_build@main
+      - uses: rmoyulong/armbian_build@6.12
         with:
           armbian_token:    "${{ secrets.GITHUB_TOKEN }}"  # GitHub token
           armbian_release:    "${{ matrix.RELEASE }}"                        # userspace
