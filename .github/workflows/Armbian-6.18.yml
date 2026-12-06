@@ -31,7 +31,7 @@ jobs:
     outputs:
       CORE_TAG: ${{ steps.get.outputs.CORE_TAG }} 
       
-  armbian_build_core_6.18:
+  armbian_build_core_6_18:
     name: armbian-"${{ matrix.RELEASE }}"-"${{ matrix.TYPE }}"-固件编译
     needs: prepare
     runs-on: ubuntu-latest
