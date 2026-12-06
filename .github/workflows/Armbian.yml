@@ -1,15 +1,6 @@
 name: "官方版编译玩客云三代 Armbian-6.12"
 on:
   workflow_dispatch:
-     inputs:
-      branch_version:
-        type: choice
-        description: 选择源码分支
-        required: true
-        default: "6.12"
-        options:
-        - main
-        - 6.12
   push:
     paths:
       - ".github/workflows/Armbian.yml"
@@ -70,7 +61,7 @@ jobs:
           armbian_release:    "${{ matrix.RELEASE }}"                        # userspace
           armbian_target:    "build"                        # build=image, kernel=kernel
           armbian_board:    "onecloud"                   # build target
-          armbian_branch:    "${{ inputs.branch_version }}"
+          #armbian_branch:    "${{ inputs.branch_version }}"
           armbian_kernel_branch:    "current"
           armbian_ui:    "${{ matrix.TYPE }}"
           armbian_release_title:    "${{ needs.prepare.outputs.CORE_TAG }}"
