@@ -20,7 +20,7 @@ jobs:
         id: get
         run: |
            TIME=${{ steps.time.outputs.time }}
-           TAG="Armbian_玩客云三代(WS1608)官方镜像_6.18_${TIME}"
+           TAG="Armbian_玩客云三代(WS1608)官方镜像_6.12_${TIME}"
            export CORE_TAG=${TAG}
          
            echo "CORE_TAG=$CORE_TAG" >> $GITHUB_ENV
