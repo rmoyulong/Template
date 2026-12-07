@@ -6,16 +6,15 @@ on:
       kernel_version:
         description: '内核版本 (必须与 modules/bzImage 匹配)'
         required: false
-        default: '7.3.7'
+        default: '7.3.8'
   push:
-    tags:
-      - 'img-j1800-mbr-*'
+      - '.github/workflows/build-img-mbr.yaml'
 
 permissions:
   contents: write
 
 env:
-  KERNEL_VERSION: ${{ github.event.inputs.kernel_version || '7.3.7' }}
+  KERNEL_VERSION: ${{ github.event.inputs.kernel_version || '7.3.8' }}
   IMG_SIZE_MB: 6144
   WORK_DIR: ${{ github.workspace }}/work
   IMG_FILE: ${{ github.workspace }}/work/debian-rootfs-mbr-j1800.img
