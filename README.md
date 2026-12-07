@@ -2,7 +2,7 @@
 
 编译 j1900 & j1800 卡刷 debian 固件
 
-[![build](https://img.shields.io/github/actions/workflow/status/rmoyulong/Template/Armbian.yml)](https://github.com/rmoyulong/Template/actions/workflows/Armbian.yml) [![downloads](https://img.shields.io/github/downloads/rmoyulong/Template/total)](https://github.com/rmoyulong/Template/releases) [![downloads@latest](https://img.shields.io/github/downloads/rmoyulong/Template/latest/total)](https://github.com/rmoyulong/Template/releases/latest)<br>
+[![build](https://img.shields.io/github/actions/workflow/status/rmoyulong/Template/Armbian-6.18.yml)](https://github.com/rmoyulong/Template/actions/workflows/Armbian-6.18.yml) [![downloads](https://img.shields.io/github/downloads/rmoyulong/Template/total)](https://github.com/rmoyulong/Template/releases) [![downloads@latest](https://img.shields.io/github/downloads/rmoyulong/Template/latest/total)](https://github.com/rmoyulong/Template/releases/latest)<br>
 
 ## 编译示例
 - &zwnj;**例子 1**&zwnj;：红米ax6、ax3600固件编译<br>
