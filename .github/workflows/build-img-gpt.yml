@@ -8,7 +8,7 @@ on:
         required: false
         default: '7.3.8'
   push:
-      - '.github/workflows/build-img-gpt.yaml'
+      - '.github/workflows/build-img-gpt.yml'
       
 permissions:
   contents: write
