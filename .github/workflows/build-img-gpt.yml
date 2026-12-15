@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  KERNEL_VERSION: "7.3.8"
+  KERNEL_VERSION: "7.3.9"
   IMG_SIZE_MB: 6144
   WORK_DIR: ${{ github.workspace }}/work
   IMG_FILE: ${{ github.workspace }}/work/debian-rootfs-gpt-j1900.img
