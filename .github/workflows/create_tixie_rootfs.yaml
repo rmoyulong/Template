@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 name: 编译trixie RootFS(Debian+Netplan+SSH/FTP/Nginx/PHP8/LMS)
 
 on:
@@ -964,5 +963,4 @@ jobs:
 
             若下载到的是 rootfs.tar.gz.part-* 分片，先合并再校验：
               cat rootfs.tar.gz.part-* > rootfs.tar.gz
->>>>>>> 623826a716c33024526636cfa6a8ec544bdba0c5
               sha256sum -c rootfs.tar.gz.sha256
