@@ -106,6 +106,21 @@ jobs:
               wget \
               git ccache
 
+      - name: 读取linux基线信息
+        run: |
+          sudo apt install curl -y
+          sudo curl -fsSL -o baseline  https://github.com/rmoyulong/histb-mainline_patches/raw/refs/heads/master/baseline
+          get() { sed -n "s/^[#[:space:]]*$1[[:space:]]*:*=[[:space:]]*//p" baseline 2>/dev/null | head -1 | tr -d '[:space:]' || true; }
+          KV="$(get KERNEL_VERSION)"; SHA="$(get BASE_SHA)"
+          [ -n "$KV" ]  || KV="$PATCHES_KERNEL_VERSION"
+          [ -n "$SHA" ] || SHA="$PATCHES_BASE_SHA"
+
+          echo "=== 本次采用的基线 ==="
+          echo "KERNEL_VERSION = $KV"
+          echo "BASE_SHA       = $SHA"
+          echo "KERNEL_VERSION=$KV" >> "$GITHUB_ENV"
+          echo "BASE_SHA=$SHA"      >> "$GITHUB_ENV"
+          
       - name: 下载内核源码
         run: |
           set -euo pipefail

@@ -44,6 +44,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y debootstrap debian-archive-keyring gnupg dirmngr
 
+      - name: 读取linux基线信息
+        run: |
+          sudo apt install curl -y
+          sudo curl -fsSL -o baseline  https://github.com/rmoyulong/histb-mainline_patches/raw/refs/heads/master/baseline
+          get() { sed -n "s/^[#[:space:]]*$1[[:space:]]*:*=[[:space:]]*//p" baseline 2>/dev/null | head -1 | tr -d '[:space:]' || true; }
+          KV="$(get KERNEL_VERSION)"; SHA="$(get BASE_SHA)"
+          [ -n "$KV" ]  || KV="$PATCHES_KERNEL_VERSION"
+          [ -n "$SHA" ] || SHA="$PATCHES_BASE_SHA"
+
+          echo "=== 本次采用的基线 ==="
+          echo "KERNEL_VERSION = $KV"
+          echo "BASE_SHA       = $SHA"
+          echo "KERNEL_VERSION=$KV" >> "$GITHUB_ENV"
+          echo "BASE_SHA=$SHA"      >> "$GITHUB_ENV"
+          
       - name: Ensure bookworm archive key present
         run: |
           set -euo pipefail
@@ -373,7 +388,8 @@ jobs:
           # ALSA output device
           # 用 plughw（而非 hw）：hw 是硬件直通、不做转换，采样率必须与硬件原生一致，
           # ALC662 原生仅 48000Hz，播 44.1kHz 会失败中断；plughw 会自动转换采样率。
-          SL_SOUNDCARD="plughw:1,0"
+          #SL_SOUNDCARD="plughw:0,0"
+          SL_SOUNDCARD="hw:1,0"
 
           # Squeezebox server (Logitech Media Server):
           # Uncomment the next line if you want to point squeezelite at the IP address of
