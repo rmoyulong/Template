@@ -119,6 +119,11 @@ jobs:
             *-rc*) BASE="$BASE/testing" ;;
           esac
           URL="$BASE/linux-${KERNEL_VERSION}.tar.xz"
+          
+          if [[ ${KERNEL_VERSION} == *"7.4"* ]] ; then
+            URL="https://git.kernel.org/torvalds/t/linux-${KERNEL_VERSION}.tar.gz"
+          fi
+          
           echo "下载地址: $URL"
           wget -q "$URL"
           tar -xJf "linux-${KERNEL_VERSION}.tar.xz"
