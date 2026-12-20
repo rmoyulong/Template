@@ -1,4 +1,4 @@
-name: 编译trixie RootFS(Debian+Netplan+SSH/FTP/Nginx/PHP8/LMS)
+name: 编译RootFS(Debian+Netplan+SSH/FTP/Nginx/PHP8/LMS)-trixie
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ env:
   MIRROR: http://ftp.cn.debian.org/debian/
   ROOTFS_DIR: ${{ github.workspace }}/rootfs
   OUT_DIR: ${{ github.workspace }}/out
-  KERNEL_VERSION: 7.3.9
+  KERNEL_VERSION: 7.4-rc7
 
 jobs:
   build-rootfs:
