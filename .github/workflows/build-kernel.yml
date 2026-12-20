@@ -118,15 +118,19 @@ jobs:
           case "$KERNEL_VERSION" in
             *-rc*) BASE="$BASE/testing" ;;
           esac
-          URL="$BASE/linux-${KERNEL_VERSION}.tar.xz"
           
           if [[ ${KERNEL_VERSION} == *"7.4"* ]] ; then
-            URL="https://git.kernel.org/torvalds/t/linux-${KERNEL_VERSION}.tar.gz"
+            KERNEL_REPO="https://github.com/torvalds/linux.git"
+            git clone --filter=blob:none --no-checkout "$KERNEL_REPO" linux-${{ env.KERNEL_VERSION }}
+            cd linux-${{ env.KERNEL_VERSION }}
+            git checkout -q "${{ env.KERNEL_VERSION }}"            
+          else
+            URL="$BASE/linux-${KERNEL_VERSION}.tar.xz"
+            echo "下载地址: $URL"
+            wget -q "$URL"
+            tar -xJf "linux-${KERNEL_VERSION}.tar.xz"
           fi
           
-          echo "下载地址: $URL"
-          wget -q "$URL"
-          tar -xJf "linux-${KERNEL_VERSION}.tar.xz"
           ls -d "linux-${KERNEL_VERSION}"
           
       - name: 恢复 ccache 缓存
