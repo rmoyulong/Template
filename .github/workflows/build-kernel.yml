@@ -14,6 +14,7 @@ on:
       - "patch/j1900andj1800-RT.config"
 env:
   KERNEL_VERSION: 7.4-rc7
+  APT_Switch: false
 
 jobs:
   build_kernel:
@@ -47,6 +48,7 @@ jobs:
           df -h
 
       - name: 切换 Ubuntu APT 镜像源
+        if: env.APT_Switch == true
         run: |
           set -euo pipefail
           
