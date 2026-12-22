@@ -25,13 +25,13 @@ jobs:
          
            echo "CORE_TAG=$CORE_TAG" >> $GITHUB_ENV
            echo "CORE_TAG=$CORE_TAG" >> $GITHUB_OUTPUT
-           echo ${{ env.CORE_TAG }}
+           echo $CORE_TAG
            
            branch_version="6.12"
            export branch_version=${branch_version}
            echo "branch_version=$branch_version" >> $GITHUB_ENV
            echo "branch_version=$branch_version" >> $GITHUB_OUTPUT
-           echo ${{ env.branch_version }}
+           echo branch_version
     outputs:
       CORE_TAG: ${{ steps.get.outputs.CORE_TAG }} 
       branch_version: ${{ steps.get.outputs.branch_version }}
